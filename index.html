@@ -83,7 +83,27 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .cnt b{display:block;font-size:1.5rem;font-variant-numeric:tabular-nums}.cnt span{font-size:.85rem;color:#8a6b55}
 #cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;transition:opacity .8s}
 /* letter */
-#key{font-size:3.6rem;background:none;border:none;cursor:pointer;animation:bob 1.6s infinite}@keyframes bob{50%{transform:scale(1.12) rotate(-8deg)}}
+.lenv{position:relative;width:min(84vw,340px);height:230px;margin:70px 0 120px;perspective:1000px;transition:opacity .6s,transform .6s}
+.lenv.gone{opacity:0;transform:scale(.92)}
+.lback{position:absolute;inset:0;background:#7E1620;border-radius:6px;box-shadow:0 18px 40px rgba(90,13,21,.3)}
+.peek{position:absolute;left:7%;right:7%;top:12px;height:200px;z-index:2;background:#fffdf8;border-radius:4px;padding:20px 18px;text-align:left;font:400 1.9rem 'Pinyon Script',cursive;color:var(--red);transition:transform 1.1s ease}
+.k5 .peek{transform:translateY(-130px)}
+.lfront,.lflap{position:absolute;background-color:#A3202B;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cg fill='none' stroke='%23E8C27A' stroke-width='1.3' opacity='.75'%3E%3Cpath d='M8 50C20 36 30 22 34 6'/%3E%3Cpath d='M17 39q-9-2-11-11q9 1 11 11zM24 29q9-2 11-11q-9 1-11 11zM29 19q-8-3-9-12q8 3 9 12z'/%3E%3C/g%3E%3C/svg%3E")}
+.lfront{inset:0;z-index:3;clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%);border-radius:6px}
+.lflap{left:0;right:0;top:0;height:58%;z-index:4;background-color:#B22834;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .9s ease;filter:drop-shadow(0 3px 4px rgba(0,0,0,.3))}
+.k4 .lflap{transform:rotateX(180deg);z-index:1}
+.lk{position:absolute;left:50%;top:50%;width:46px;height:58px;margin:-14px 0 0 -23px;z-index:6;transition:transform .6s ease-in,opacity .6s}
+.sh{position:absolute;left:9px;top:-16px;width:28px;height:34px;border:6px solid #C9A24A;border-bottom:none;border-radius:16px 16px 0 0;transition:transform .3s .35s}
+.bd{position:absolute;left:0;bottom:0;width:46px;height:38px;border-radius:7px;background:linear-gradient(#F6E09A,#B8892F);box-shadow:0 4px 10px rgba(0,0,0,.35)}
+.bd::after{content:"";position:absolute;left:19px;top:10px;width:8px;height:15px;border-radius:4px 4px 2px 2px;background:#5a3c10}
+.k2 .sh{transform:translateY(-12px)}.k3 .lk{transform:translateY(90px) rotate(25deg);opacity:0}
+#key{position:absolute;left:50%;top:calc(100% + 26px);width:30px;height:80px;margin-left:-15px;border:none;background:none;cursor:pointer;z-index:5;transform-origin:50% 0;transition:transform .8s cubic-bezier(.5,0,.3,1),opacity .5s;animation:kb 1.4s ease-in-out infinite}
+#key::before{content:"";position:absolute;left:12px;top:0;width:6px;height:54px;border-radius:3px;background:linear-gradient(90deg,#B8892F,#F6E09A,#B8892F)}
+#key::after{content:"";position:absolute;left:1px;bottom:0;width:28px;height:28px;border-radius:50%;border:6px solid #D4AF5A;box-sizing:border-box}
+#key i{position:absolute;left:18px;top:6px;width:9px;height:5px;background:#C9A24A;box-shadow:0 9px 0 #C9A24A}
+@keyframes kb{50%{transform:translateY(-8px)}}
+.k1 #key{animation:none;transform:translateY(-120px)}.k2 #key{transform:translateY(-120px) rotateY(80deg)}
+.k3 #key{transform:translateY(-30px) rotateY(80deg) rotate(25deg);opacity:0}
 .paper{width:min(94vw,560px);background:#fffdf8 repeating-linear-gradient(transparent 0 37px,#f1e6d3 37px 38px);border-radius:4px;box-shadow:0 18px 45px rgba(90,13,21,.2);text-align:left;font-size:1.22rem;line-height:38px;padding:0 26px;max-height:0;overflow:hidden;transition:max-height 2.2s ease,padding .6s}
 .paper.on{max-height:2600px;padding:34px 26px}
 .paper p{margin-bottom:19px}.paper h3{font:400 2.2rem 'Pinyon Script',cursive;color:var(--red);margin-bottom:10px}
@@ -127,7 +147,9 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 <button class="btn" data-go="s4">Next</button></div></section>
 
 <section id="s4" class="scr"><div class="in"><p class="ch">Chapter three</p><h2>A few words</h2>
-<p class="sub" id="lsub">The letter is locked. Open it with the key.</p><button id="key" aria-label="Unlock the letter">🗝️</button>
+<p class="sub" id="lsub">The letter is locked. Tap the key to open it.</p>
+<div class="lenv" id="lenv"><div class="lback"></div><div class="peek">Dear Mumma & Papa, ❤️</div><div class="lfront"></div><div class="lflap"></div>
+<div class="lk"><div class="sh"></div><div class="bd"></div></div><button id="key" aria-label="Unlock the letter"><i></i></button></div>
 <div class="paper" id="paper"><h3>Dear Mumma & Papa, ❤️</h3>
 <p>Happy Anniversary to my favourite couple! 🥹💗</p>
 <p>I don’t know how to put all my feelings into words, but I just want to say that I’m so lucky to be your child. You both are my first example of love, care, patience and togetherness.</p>
@@ -176,7 +198,11 @@ cv.onpointerdown=e=>{drawing=true;cv.setPointerCapture(e.pointerId);scr(e)};cv.o
 function scr(e){const r=cv.getBoundingClientRect();cx.beginPath();cx.arc(e.clientX-r.left,e.clientY-r.top,24,0,7);cx.fill();if(++mv%12==0)check()}
 function check(){const a=cx.getImageData(0,0,cv.width,cv.height).data;let c=0,n=0;for(let i=3;i<a.length;i+=80){n++;if(!a[i])c++}if(c/n>.5){done=true;cv.style.opacity=0;cv.style.pointerEvents='none';hearts(14)}}
 /* letter */
-$('key').onclick=()=>{$('key').classList.add('hid');$('lsub').textContent='With all my love';$('paper').classList.add('on');hearts(16);setTimeout(()=>$('toEnd').classList.remove('hid'),2000)};
+$('key').onclick=()=>{const e=$('lenv');if(e.classList.contains('k1'))return;$('lsub').textContent='Unlocking…';
+ [['k1',0],['k2',900],['k3',1600],['k4',2200],['k5',3000]].forEach(([c,d])=>setTimeout(()=>e.classList.add(c),d));
+ setTimeout(()=>e.classList.add('gone'),4400);
+ setTimeout(()=>{e.classList.add('hid');$('lsub').textContent='With all my love';$('paper').classList.add('on');hearts(16)},5000);
+ setTimeout(()=>$('toEnd').classList.remove('hid'),7000)};
 /* lanterns */
 let lit=0;
 $('s5').onclick=e=>{if(lit>=8)return;const l=document.createElement('div');l.className='lan';l.style.left=e.clientX+'px';l.style.top=e.clientY+'px';l.style.setProperty('--dx',(Math.random()*80-40)+'px');document.body.appendChild(l);setTimeout(()=>l.remove(),7100);
